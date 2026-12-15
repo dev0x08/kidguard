@@ -917,11 +917,12 @@ function startCard(full) {
 
 function listScreen(list) {
   reScreen = () => listScreen(list);
-  $("#app").innerHTML = head("KidGuard") + (list.length ? list.map((k, i) =>
-    kidRow(k, i)).join("")
+  $("#app").innerHTML = head("KidGuard") + (list.length ? '<div class="kg-kidgrid">' + list.map((k, i) =>
+    kidRow(k, i)).join("") + '</div>'
     : "")
     + (list.length > 1 ? `<button class="pri" id="ovGo">${ic("layout-grid")} ${t("ovN", list.length)}</button>` : "")
     + (anyOk() ? anyCard() : "") + startCard(!list.length);
+  $("#app").classList.add("kg-family-list");
   anyWire();
   kidRow.wire(list);
   kidBrief(list);

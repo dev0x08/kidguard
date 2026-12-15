@@ -589,3 +589,174 @@ a.btn.rb{padding:0;border-radius:22px}.glink{display:inline-flex;align-items:cen
 #dpPop{z-index:51}   /* a day picker opened from a sheet (#askPop, later in the DOM) must be on top */
 /* solo screens (Cài đặt app, ...): the title + back stay on top while the page scrolls (owner 2026-12-10) */
 .solohd{position:sticky;top:0;z-index:20;margin:-16px -16px 14px;padding:12px 16px 8px;background:var(--bg)}
+
+
+/* KidGuard Web Admin — responsive visual layer. Existing state colors, API and
+   interaction classes remain intact. Use broadly supported CSS for old WebViews. */
+:root{
+  --kg-page:#eef3f8;--kg-surface:#fff;--kg-ink:#14243a;--kg-muted:#53667d;
+  --kg-accent:#087e77;--kg-primary:#08736c;--kg-tint:#e1f4f1;
+  --kg-border:#dce5ed;--kg-shadow:0 3px 12px rgba(27,48,73,.06);
+  --kg-nav:#142a40;--kg-nav-text:#e3edf6;--kg-nav-muted:#a9bfd0;
+  --bg:var(--kg-page);--card:var(--kg-surface);--text:var(--kg-ink);--sub:var(--kg-muted);
+  --stroke:var(--kg-border);--primary:var(--kg-primary);--accent:var(--kg-accent);
+  --tint:var(--kg-tint);--shadow:var(--kg-shadow);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --kg-page:#101a28;--kg-surface:#19283a;--kg-ink:#edf3f9;--kg-muted:#afc0d2;
+    --kg-accent:#71d4c7;--kg-primary:#16786f;--kg-tint:#183b40;
+    --kg-border:#304357;--kg-shadow:none;
+    --bg:var(--kg-page);--card:var(--kg-surface);--text:var(--kg-ink);--sub:var(--kg-muted);
+    --stroke:var(--kg-border);--primary:var(--kg-primary);--accent:var(--kg-accent);
+    --tint:var(--kg-tint);--shadow:var(--kg-shadow);
+  }
+}
+:root[data-theme=dark]{
+  --kg-page:#101a28;--kg-surface:#19283a;--kg-ink:#edf3f9;--kg-muted:#afc0d2;
+  --kg-accent:#71d4c7;--kg-primary:#16786f;--kg-tint:#183b40;
+  --kg-border:#304357;--kg-shadow:none;
+  --bg:var(--kg-page);--card:var(--kg-surface);--text:var(--kg-ink);--sub:var(--kg-muted);
+  --stroke:var(--kg-border);--primary:var(--kg-primary);--accent:var(--kg-accent);
+  --tint:var(--kg-tint);--shadow:var(--kg-shadow);
+}
+body{line-height:1.5;overflow-wrap:break-word}
+.mainc{padding:16px max(14px,env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.wrap{max-width:1160px;min-width:0}
+.card,.list{border-radius:18px;box-shadow:var(--shadow)}
+.card{padding:18px;margin-bottom:16px}
+.list{margin-bottom:16px}
+h1,h2,.t1{letter-spacing:-.025em}
+h2{font-size:17px}
+.head{padding:14px 16px;border:1px solid var(--stroke);border-radius:18px;background:var(--card);box-shadow:var(--shadow);margin-bottom:14px}
+.head .av,.head .badge{width:48px;height:48px;border-radius:14px}
+.head .t1{font-size:21px}
+.kg-pagehead{display:flex;align-items:center;gap:12px;margin:20px 0 14px;min-width:0}
+.kg-pagehead h1{font-size:clamp(23px,3vw,30px);line-height:1.25;margin:0;overflow-wrap:anywhere}
+.kg-pagehead>.badge{width:40px;height:40px;font-size:20px}
+.qsbar{background:var(--card);border-radius:14px;box-shadow:var(--shadow);min-height:48px}
+.hero{border:1px solid var(--stroke);border-radius:22px;padding:22px;background:var(--tint)}
+.hero .big{font-size:clamp(32px,5vw,48px);font-variant-numeric:tabular-nums}
+.hero .lab{letter-spacing:.06em}
+.hero .bar{height:9px;border-radius:8px}
+.hero .hb,.hero .hb2{border-radius:12px}
+.quick{gap:6px}
+.tile b{border-radius:18px;width:54px;height:54px}
+.bnav{background:var(--card);box-shadow:0 -4px 20px rgba(20,42,64,.07);padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+.bnav button{min-height:54px;font-size:11.5px}
+.bnav button b{width:min(48px,100%);border-radius:12px}
+.bnav button.on{color:var(--accent)}
+.solo{max-width:600px;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.solo .solohd{margin:0 0 18px;padding:12px 0;background:var(--bg);gap:12px}
+.solo .solohd h1{font-size:26px}
+.solo .pairf{gap:12px}
+.solo .pairf input{min-height:50px;font-size:16px}
+.solo .pairf button{border-radius:12px}
+.solo .kr{min-height:82px}
+.kg-kidgrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+.kg-kidgrid .card{margin:0}
+.ovk{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.ovk .nm{flex-wrap:wrap}
+.ovk .nm b{min-width:0;overflow-wrap:anywhere}
+.g2{gap:0 20px}
+.g2>*{min-width:0}
+.sheet .dp:not(.cdp){max-height:86vh;overscroll-behavior:contain}
+@supports(height:100dvh){.sheet .dp:not(.cdp){max-height:86dvh}}
+@media(max-width:480px){
+  .card{padding:14px}.head{padding:12px}.hero{padding:18px}
+  .head .t1{font-size:19px}
+  .head .av,.head .badge{width:42px;height:42px}
+  .tile b{width:46px;height:46px;font-size:20px}
+  .quick{gap:3px}
+  .grid:not(.mo2){grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+  input:not([type=checkbox]):not([type=range]),select,textarea{font-size:16px}
+  .kg-pagehead{margin-top:16px}
+}
+@media(min-width:600px) and (max-width:959px){
+  .mainc{padding:24px 26px calc(104px + env(safe-area-inset-bottom))}
+  .wrap{max-width:900px}
+  .kg-kidgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .solo.kg-family-list{max-width:880px}
+  .g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .g2.w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .bnav{padding-left:24px;padding-right:24px}
+}
+@media(min-width:960px){
+  .side{width:248px;background:var(--kg-nav);color:var(--kg-nav-text);border-right:0;padding:24px 14px}
+  .side .brand{color:#fff;font-size:20px;padding:0 10px 24px;letter-spacing:-.02em}
+  .side .brand .badge{background:#d8f5ef;color:#08736c;width:40px;height:40px}
+  .side .slab{color:var(--kg-nav-muted);padding-top:18px}
+  .side .nav,.side .kidn{color:var(--kg-nav-text);min-height:44px;margin:2px 0;overflow-wrap:anywhere}
+  .side .nav .si,.side .kidn .si{color:var(--kg-nav-muted)}
+  .side .nav:hover,.side .kidn:hover,.side .kidn.on{background:#243e55;color:#fff}
+  .side .nav.on{background:#d8f5ef;color:#095e58}
+  .side .nav.on .si{color:#095e58}
+  .side .foot{border-color:#385067}
+  .side .foot select,.side .foot button,.side select.kids{color:var(--text);background:var(--card)}
+  .mainc{padding:28px 30px 48px}
+  .wrap{max-width:1160px}
+  .g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .g2.w{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .solo.kg-family-list{max-width:1000px}
+  .kg-kidgrid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+  .sheet .dp:not(.cdp){width:min(520px,calc(100vw - 40px));border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+  #toast{left:calc(50% + 124px)}
+}
+@media(min-width:960px) and (max-width:1199px){
+  .side{width:224px;padding:20px 10px}
+  .mainc{padding:22px 22px 40px}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .g2.w{grid-template-columns:minmax(0,1fr)}
+  #toast{left:calc(50% + 112px)}
+}
+@media(min-width:1440px){.mainc{padding:36px 44px 54px}}
+@media(prefers-reduced-motion:reduce){.kg-pagehead,.card,.list,.bnav button{transition:none}}
+
+
+/* Phase 2: task-oriented application and rule screens. Narrow desktops keep
+   the sidebar but use a single drill-down panel; wide desktops use master/detail. */
+.kg-pagehead{margin-bottom:16px}
+.sg-sub .kg-pagehead{display:none}
+#body[data-page="apps"],#body[data-page="rules"],#body[data-page="set"]{min-width:0}
+#body[data-page="apps"] .sec,#body[data-page="rules"] .sec,#body[data-page="set"] .sec{
+  font-size:13px;font-weight:700;letter-spacing:.035em;text-transform:none;margin:20px 2px 10px
+}
+#body .clh{min-height:66px;padding:11px 14px;gap:12px}
+#body .clh .cli{width:42px;height:42px;border-radius:12px;font-size:20px}
+#body .clh .clt b{line-height:1.35}
+#body .clh .clt>span:last-child{line-height:1.45}
+#body .clh[aria-current=true]{color:var(--accent)}
+#body .clb{scroll-margin-top:16px}
+#body .clb>div>div{padding:16px 18px 20px}
+#body .clb .row>*{min-width:0}
+#body .clb .row>button{max-width:100%;overflow-wrap:anywhere}
+#body[data-page="apps"] #f-q{background:var(--card);border-color:var(--stroke2);border-radius:14px;padding-left:14px}
+#body[data-page="apps"] #list .app{padding:12px 0;gap:8px}
+#body[data-page="apps"] #list .app .ic{width:42px;height:42px;border-radius:12px}
+#body[data-page="apps"] #list .app .nm{min-width:0}
+#body[data-page="apps"] #list .app .nm b{white-space:normal;overflow-wrap:anywhere}
+#body[data-page="apps"] .chips.scroll{padding-bottom:6px}
+#body[data-page="rules"] .rtop{margin-bottom:14px}
+#body[data-page="rules"] #tplOpen{min-height:44px}
+#body[data-page="rules"] #monCard{padding:16px 18px}
+#body[data-page="set"] .dz .clh{border-radius:16px}
+#body[data-page="set"] .dz{border-top:1px solid var(--stroke);padding-top:12px}
+@media(max-width:599px){
+  #body .clh{padding:10px 12px;gap:9px}
+  #body .clh .cli{width:36px;height:36px;font-size:18px}
+  #body .clh .tag{max-width:32%;font-size:11px}
+  #body .clb>div>div{padding:12px 14px 18px}
+  #body .clh .clt b{font-size:14px}
+  #body[data-page="apps"] #list .app .ic{width:36px;height:36px}
+}
+@media(min-width:600px) and (max-width:1199px){
+  #body[data-page="apps"],#body[data-page="rules"],#body[data-page="set"]{max-width:820px;margin-inline:auto}
+  #body .clh{min-height:72px}
+  .sg-sub .cl.sg-cur>h2{top:0}
+}
+@media(min-width:1200px){
+  .sg-two{grid-template-columns:minmax(235px,31%) minmax(0,1fr);column-gap:24px}
+  .sg-two .cl.sg-cur .clb{border-radius:18px}
+  .sg-two .cl.sg-cur .clh{box-shadow:inset 3px 0 0 var(--primary)}
+  #body .clbh{font-size:20px;font-weight:700;margin-bottom:18px}
+}
