@@ -13,8 +13,8 @@ let lang = (() => {
   // parent app: its own saved choice first (the WebView origin, and so localStorage, changes with the proxy port)
   try { const s = window.KGApp && KGApp.getLang && String(KGApp.getLang() || ""); if (s && ok(s)) return s; } catch {}
   try { const s = localStorage.getItem("kg.lang"); if (s && ok(s)) return s; } catch {}
-  for (const n of navigator.languages || [navigator.language || ""]) { const b = String(n).toLowerCase().split("-")[0]; if (ok(b)) return b; }
-  return "en";
+  // Vietnamese is the fork's first-visit default. Saved language choices still win.
+  return "vi";
 })();
 // load a dictionary on demand; resolves when L[code] exists (also on a network error: t() then shows the keys)
 const loadLang = code => L[code] ? Promise.resolve() : new Promise(res => {

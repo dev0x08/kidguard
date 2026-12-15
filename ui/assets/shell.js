@@ -145,6 +145,7 @@ function render(tabClick) {
   ${st && edit && !viewDay && !edit.pinSet && tab !== "set" ? `<div class="ban t-warn"><span class="bi">${ic("key-round")}</span><div class="x">${t("pin.warn")}</div><button id="goPin" class="pri pill">${t("pin.setNow")}</button></div>` : ""}
   <div id="live"></div>
   <button type="button" id="qsBtn" class="qsbar" title="${esc(t("qs.h"))} ( / )">${ic("search")}<span>${esc(t("qs.bar"))}</span><kbd>/</kbd></button>
+  <div class="kg-pagehead"><span class="badge" aria-hidden="true">${ic((NAV.find(([id]) => id === tab) || ["", "settings"])[1])}</span><h1>${esc(t(tab === "more" ? "nav.more" : "tab." + tab))}</h1></div>
   <div id="body"></div></div></div>${bnavHtml()}</div>`;
   a.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => goTab(b.dataset.tab));
   if ($("#qsBtn")) $("#qsBtn").onclick = qsOpen;
