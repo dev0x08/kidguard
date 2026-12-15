@@ -17,7 +17,16 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - name: Cài SDK Android 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          TOOL="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$TOOL" ]; then
+            TOOL="$(find "$SDK/cmdline-tools" -type f -name sdkmanager -print | sort -V | tail -n 1)"
+          fi
+          test -n "$TOOL" && test -x "$TOOL"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          "$TOOL" --install "platforms;android-35" "build-tools;35.0.0"
       - name: Build và unit test
         working-directory: android
         run: |
