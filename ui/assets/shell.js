@@ -139,6 +139,9 @@ function render(tabClick) {
   if (focus && /^(f-|msg|relay|bk-)/.test(focus)) { updateLive(); return; }
   if (tab !== "screen") { scr.on = null; screenStop(); }   // leaving the tab ends viewing; coming back shows Start again
   if (st && edit && !viewDay && !edit.pinSet && !(st.caps && st.caps.paired === false)) return pinGate(a);   // preview: the PIN is asked on the first save (putRules)   // paired before PINs were required: nothing else until one is set
+  // Normalize before drawing the navigation and page heading, not after.
+  if (st && !navOk(tab)) tab = "home";
+  if (st && tab === "more" && !isWide()) tab = "set";
   a.className = ""; a.innerHTML = `<div class="shell">${sideHtml()}<div class="mainc"><div class="wrap">${localBar()}
   ${headHtml()}
   ${viewDay ? `<div class="ban t-warn" style="position:sticky;top:8px;z-index:15;margin-bottom:12px"><span class="bi">${ic("history")}</span><div class="x">${t("hist.viewing", esc(dm(viewDay)))}</div><button id="goLive" class="pri pill">${ic("zap")} ${t("hist.live")}</button></div>` : ""}
@@ -156,8 +159,7 @@ function render(tabClick) {
   if ($("#goPin")) $("#goPin").onclick = () => { goTab("set"); subOpen("s-sec"); const f = $("#f-pin"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } };
   const body = $("#body");
   if (!st) { updateLive(); body.innerHTML = `<div class="card mute">${lastErr ? dot("bad") + " " + t("cantConnect", esc(lastErr)) : noState ? ic("hourglass") + " " + t("noState") : ic("hourglass") + " " + t("loading")}${lastErr || noState ? `<p style="margin:10px 0 0"><button id="forgetGone" class="sp">${ic("eraser")} ${APP ? t("forget.app") : t("forget.web")}</button></p>` : ""}</div>`; if ($("#forgetGone")) $("#forgetGone").onclick = forgetKid; return; }
-  if (!navOk(tab)) tab = "home";
-  if (tab === "more" && !isWide()) tab = "set";
+  body.dataset.page = tab;
   ({ home: homeTab, screen: screenTab, apps: appsTab, rules: rulesTab, where: whereTab, dev: devTab, set: setTab, hist: histTab, files: filesTab, seen: seenTab, more: moreTab, log: logTab, rep: repTab, sup: supTab })[tab](body);
   if (viewDay && tab !== "hist") body.querySelectorAll("input,select,textarea").forEach(x => { x.disabled = true; });   // a past day is read-only: any edit would fail "viewOnly" and raise the save-failed bar
   const gn = FEAT_TAB[tab] ? gateNote(FEAT_TAB[tab]) : "";

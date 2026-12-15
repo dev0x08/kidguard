@@ -711,3 +711,52 @@ h2{font-size:17px}
 }
 @media(min-width:1440px){.mainc{padding:36px 44px 54px}}
 @media(prefers-reduced-motion:reduce){.kg-pagehead,.card,.list,.bnav button{transition:none}}
+
+
+/* Phase 2: task-oriented application and rule screens. Narrow desktops keep
+   the sidebar but use a single drill-down panel; wide desktops use master/detail. */
+.kg-pagehead{margin-bottom:16px}
+.sg-sub .kg-pagehead{display:none}
+#body[data-page="apps"],#body[data-page="rules"],#body[data-page="set"]{min-width:0}
+#body[data-page="apps"] .sec,#body[data-page="rules"] .sec,#body[data-page="set"] .sec{
+  font-size:13px;font-weight:700;letter-spacing:.035em;text-transform:none;margin:20px 2px 10px
+}
+#body .clh{min-height:66px;padding:11px 14px;gap:12px}
+#body .clh .cli{width:42px;height:42px;border-radius:12px;font-size:20px}
+#body .clh .clt b{line-height:1.35}
+#body .clh .clt>span:last-child{line-height:1.45}
+#body .clh[aria-current=true]{color:var(--accent)}
+#body .clb{scroll-margin-top:16px}
+#body .clb>div>div{padding:16px 18px 20px}
+#body .clb .row>*{min-width:0}
+#body .clb .row>button{max-width:100%;overflow-wrap:anywhere}
+#body[data-page="apps"] #f-q{background:var(--card);border-color:var(--stroke2);border-radius:14px;padding-left:14px}
+#body[data-page="apps"] #list .app{padding:12px 0;gap:8px}
+#body[data-page="apps"] #list .app .ic{width:42px;height:42px;border-radius:12px}
+#body[data-page="apps"] #list .app .nm{min-width:0}
+#body[data-page="apps"] #list .app .nm b{white-space:normal;overflow-wrap:anywhere}
+#body[data-page="apps"] .chips.scroll{padding-bottom:6px}
+#body[data-page="rules"] .rtop{margin-bottom:14px}
+#body[data-page="rules"] #tplOpen{min-height:44px}
+#body[data-page="rules"] #monCard{padding:16px 18px}
+#body[data-page="set"] .dz .clh{border-radius:16px}
+#body[data-page="set"] .dz{border-top:1px solid var(--stroke);padding-top:12px}
+@media(max-width:599px){
+  #body .clh{padding:10px 12px;gap:9px}
+  #body .clh .cli{width:36px;height:36px;font-size:18px}
+  #body .clh .tag{max-width:32%;font-size:11px}
+  #body .clb>div>div{padding:12px 14px 18px}
+  #body .clh .clt b{font-size:14px}
+  #body[data-page="apps"] #list .app .ic{width:36px;height:36px}
+}
+@media(min-width:600px) and (max-width:1199px){
+  #body[data-page="apps"],#body[data-page="rules"],#body[data-page="set"]{max-width:820px;margin-inline:auto}
+  #body .clh{min-height:72px}
+  .sg-sub .cl.sg-cur>h2{top:0}
+}
+@media(min-width:1200px){
+  .sg-two{grid-template-columns:minmax(235px,31%) minmax(0,1fr);column-gap:24px}
+  .sg-two .cl.sg-cur .clb{border-radius:18px}
+  .sg-two .cl.sg-cur .clh{box-shadow:inset 3px 0 0 var(--primary)}
+  #body .clbh{font-size:20px;font-weight:700;margin-bottom:18px}
+}

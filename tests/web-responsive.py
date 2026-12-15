@@ -61,3 +61,45 @@ with sync_playwright() as p:
             print("PASS",engine,width,flush=True)
         browser.close()
 server.shutdown()
+
+# Exercise the actual upstream rendering path on a synthetic local device.
+# No real tokens, external connections, or mutating requests are used.
+import subprocess
+import urllib.request
+import time
+mock = subprocess.Popen(["node", str(ROOT / "scripts/shots/server.mjs"), "--lang", "vi", "--kids", "bin:8771"], cwd=ROOT)
+local = "http://127.0.0.1:8771"
+try:
+    for _ in range(50):
+        try:
+            with urllib.request.urlopen(local+"/api/hello", timeout=1) as response:
+                hello = json.load(response)
+            break
+        except Exception:
+            time.sleep(.2)
+    else:
+        raise RuntimeError("Sample phone did not start")
+    kid = {"id":hello["id"],"token":"a"*48,"name":"Thiết bị mẫu","via":"lan","target":local,"lv":1}
+    with sync_playwright() as p:
+        for engine in ("chromium","webkit"):
+            browser = getattr(p,engine).launch()
+            for width,height in [(390,844),(768,1024),(1024,768),(1440,900)]:
+                page = browser.new_page(viewport={"width":width,"height":height},locale="vi-VN",color_scheme="light")
+                page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(local+"/") and route.request.method in ("GET","OPTIONS") else route.abort())
+                page.add_init_script("localStorage.setItem('kg.kids',"+json.dumps(json.dumps([kid]))+");localStorage.setItem('kg.lang','vi');")
+                page.goto(local,wait_until="domcontentloaded")
+                page.locator(".hero").wait_for(timeout=20000)
+                for name,section,ready in [("home",None,".hero"),("apps","a-apps","#f-q"),("rules",None,"#monCard"),("set","s-sec","[data-sec='s-sec'].sg-cur")]:
+                    page.evaluate("(name) => goTab(name)",name)
+                    if section:
+                        page.evaluate("(section) => subOpen(section)",section)
+                    page.locator(ready).first.wait_for(state="visible",timeout=10000)
+                    check_width(page,f"{engine} actual {name} {width}")
+                    page.screenshot(path=OUT/f"{engine}-{width}-{name}-sample.png",full_page=True)
+                print("PASS actual tabs",engine,width,flush=True)
+                page.close()
+            browser.close()
+finally:
+    mock.terminate()
+    mock.wait(timeout=10)
+

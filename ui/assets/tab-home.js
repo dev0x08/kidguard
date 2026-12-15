@@ -159,7 +159,7 @@ function appRow(x) {
 // secP() = a section as data (so a merge can take it apart), toString() = the row; secMix() = ONE row whose sub-screen holds several of them
 // (each keeps its title + chip + gate); secLazy[id] = fn(box) fills a heavy body only when its row is opened (re-armed by every render).
 let subId = null, selId = null, subY = 0, subTop = false;   // phone: open sub-screen; wide: selected row; list scroll to restore
-const wideMq = matchMedia("(min-width:960px)"), isWide = () => wideMq.matches;
+const wideMq = matchMedia("(min-width:1200px)"), isWide = () => wideMq.matches;
 const chipHtml = c => c ? `<span class="tag ${c[1] || ""}" data-chip>${c[0]}</span>` : `<span data-chip></span>`;
 const secLazy = {};
 const gateOf = id => FEAT_SEC[id] ? gateNote(FEAT_SEC[id]) : "";
